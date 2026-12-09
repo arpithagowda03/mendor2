@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mender - Self-Healing API Tests</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div><h1>Mender</h1><p>API tests that stitch themselves back together.</p></div>
+  <label class="thresh">Auto-heal only when confidence is at least
+    <input type="range" id="th" min="50" max="99" value="80"><b id="thv">80%</b>
+  </label>
+</header>
+<section class="stats">
+  <div><b id="pass">0/0</b><span>tests passing</span></div>
+  <div><b id="heals">0</b><span>auto-healed</span></div>
+  <div><b id="rev">0</b><span>waiting for review</span></div>
+</section>
+<main class="grid">
+  <section class="card"><h2>Endpoints</h2><ul id="eps" class="eps"></ul>
+    <h2>Break something</h2><div id="chips" class="chips"></div></section>
+  <section class="card stage"><h2>The repair</h2>
+    <div id="diag" class="diag">No failures yet. Break an endpoint to start.</div>
+    <div class="diff" id="diff" hidden><code id="oldc" class="old"></code>
+      <div class="stitch" id="stitch"></div><code id="newc" class="new"></code></div>
+    <div class="meter"><span>Confidence</span><div><i id="bar"></i></div><b id="conf"></b></div>
+    <button id="approve" class="approve" hidden>Approve this fix</button></section>
+  <section class="card"><h2>Repair log</h2><ul id="log" class="log"></ul></section>
+</main>
+<script src="ui.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

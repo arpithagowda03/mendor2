@@ -1,0 +1,12 @@
+{
+  "name": "mender",
+  "version": "1.0.0",
+  "description": "Self-healing API testing dashboard that repairs broken test assertions",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}

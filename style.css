@@ -1,0 +1,53 @@
+:root{--paper:#eef3f2;--ink:#12303b;--teal:#0e7c86;--heal:#1f9d6b;--wound:#e4572e;--amber:#d99a1e;--line:#c9d7d6;--card:#fbfdfc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.5;padding:20px;max-width:1200px;margin-inline:auto}
+h1{font-size:clamp(2.4rem,7vw,4.5rem);font-weight:800;letter-spacing:-.04em;margin:0;line-height:1}
+h2{font-size:1.1rem;margin:0 0 10px}
+p{margin:4px 0}
+.top{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end;margin-bottom:20px}
+.thresh{display:flex;align-items:center;gap:10px;font-size:.9rem;max-width:380px}
+.thresh input{accent-color:var(--teal);flex:1}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
+.stats>div{background:var(--ink);color:#eef3f2;border-radius:18px 4px 18px 4px;padding:14px 16px;display:flex;flex-direction:column}
+.stats b{font-size:2rem;line-height:1.1}
+.stats span{font-size:.8rem;opacity:.75}
+.spark svg{width:100%;height:36px}
+.spark polyline{fill:none;stroke:#6fe0b0;stroke-width:2.5;vector-effect:non-scaling-stroke}
+.grid{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px 22px 6px 22px;padding:18px}
+.eps,.log{list-style:none;margin:0 0 18px;padding:0}
+.ep{display:grid;grid-template-columns:62px 1fr auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line);font-size:.92rem;border-left:5px solid var(--heal);padding-left:10px;transition:border-color .4s}
+.ep.fail{border-color:var(--wound)}.ep.healing{border-color:var(--amber)}.ep.review{border-color:var(--amber)}
+.m{font-weight:800;font-size:.75rem}.p{font-family:ui-monospace,Menlo,monospace;font-size:.85rem}
+.tag{font-size:.75rem;padding:2px 8px;border-radius:99px;background:#dff3ea;color:#0d6b47}
+.fail .tag{background:#fbe0d8;color:#a23314}.healing .tag,.review .tag{background:#fbefd2;color:#8a5f00}
+.hint{font-size:.85rem;opacity:.75;margin-bottom:10px}
+.chips{display:flex;flex-direction:column;gap:8px}
+.chips button{font:inherit;text-align:left;padding:10px 12px;border:1.5px solid var(--ink);background:transparent;border-radius:10px;cursor:pointer;color:var(--ink)}
+.chips button:hover:not(:disabled){background:var(--ink);color:#fff}
+.chips button:disabled{opacity:.4;cursor:wait}
+.chips small{display:block;opacity:.7;font-size:.78rem}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);list-style:none;padding:0;margin:0 0 16px;gap:6px}
+.steps li{border-top:4px solid var(--line);padding-top:6px;font-weight:600;font-size:.9rem;transition:.3s}
+.steps small{display:block;font-weight:400;font-size:.72rem;opacity:.7}
+.steps li.active{border-color:var(--amber)}.steps li.done{border-color:var(--heal)}.steps li.bad{border-color:var(--wound)}
+.diag{padding:12px;background:#e3ecea;border-radius:10px;font-size:.92rem;margin-bottom:14px}
+.diff{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+code{display:block;padding:10px 12px;border-radius:8px;font-size:.78rem;overflow-x:auto;white-space:nowrap}
+.old{background:#fbe0d8;text-decoration:line-through;text-decoration-color:var(--wound)}
+.new{background:#dff3ea;opacity:.15;transition:opacity .6s}
+.new.show{opacity:1}
+.stitch{height:10px;background:repeating-linear-gradient(90deg,var(--ink) 0 10px,transparent 10px 18px);height:3px;margin:2px 0;opacity:0;animation:none}
+.stitch.go{opacity:1;animation:sew 1s linear infinite}
+@keyframes sew{to{background-position:36px 0}}
+.meter{display:flex;align-items:center;gap:10px;font-size:.85rem}
+.meter div{flex:1;height:10px;background:var(--line);border-radius:9px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--heal);transition:width .8s}
+.approve{margin-top:12px;font:inherit;font-weight:600;padding:10px 16px;border:0;border-radius:10px;background:var(--teal);color:#fff;cursor:pointer}
+.log li{font-size:.85rem;padding:8px 0;border-bottom:1px dashed var(--line)}
+.log time{font-family:ui-monospace,monospace;font-size:.72rem;opacity:.6;margin-right:6px}
+.muted{opacity:.6}
+[hidden]{display:none!important}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.stage{order:-1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
